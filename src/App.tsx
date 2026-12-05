@@ -3,10 +3,10 @@ import { CommandPalette } from './components/layout/CommandPalette';
 import { PrivacyModal } from './components/layout/PrivacyModal';
 import { Sidebar } from './components/layout/Sidebar';
 import { TopBar } from './components/layout/TopBar';
-import { MilestonePlaceholder } from './components/ui/MilestonePlaceholder';
 import { useTheme } from './hooks/useTheme';
 import { DashboardView } from './tools/dashboard/DashboardView';
 import { Base64Tool } from './tools/base64/Base64Tool';
+import { DiffTool } from './tools/diff/DiffTool';
 import { JsonTool } from './tools/json/JsonTool';
 import { MarkdownTool } from './tools/markdown/MarkdownTool';
 import { UuidTool } from './tools/uuid/UuidTool';
@@ -64,7 +64,7 @@ export function App() {
       case 'markdown':
         return <MarkdownTool />;
       case 'diff':
-        return <MilestonePlaceholder tool={activeTool} milestoneLabel="Issue #5" />;
+        return <DiffTool />;
       default:
         return <DashboardView onSelectTool={selectTool} recentTools={recentTools} />;
     }
