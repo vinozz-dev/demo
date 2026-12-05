@@ -933,6 +933,115 @@ textarea {
   color: #ffffff;
 }
 
+/* Markdown Preview */
+.markdown-preview {
+  padding: 18px 20px;
+  min-height: 360px;
+  max-height: 640px;
+  overflow-y: auto;
+  color: var(--text-primary);
+  font-size: 0.94rem;
+  line-height: 1.65;
+}
+
+.markdown-preview > *:first-child {
+  margin-top: 0;
+}
+
+.markdown-preview h1,
+.markdown-preview h2,
+.markdown-preview h3,
+.markdown-preview h4 {
+  margin-top: 1.35em;
+  margin-bottom: 0.55em;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.markdown-preview h1,
+.markdown-preview h2 {
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.markdown-preview p,
+.markdown-preview ul,
+.markdown-preview ol,
+.markdown-preview blockquote,
+.markdown-preview table,
+.markdown-preview pre {
+  margin-top: 0;
+  margin-bottom: 1em;
+}
+
+.markdown-preview a {
+  color: var(--accent-cyan);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.markdown-preview code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  padding: 2px 6px;
+  border-radius: var(--radius-xs);
+  background: var(--bg-code);
+  border: 1px solid var(--border-subtle);
+}
+
+.markdown-preview pre {
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-code);
+  border: 1px solid var(--border-subtle);
+  overflow-x: auto;
+}
+
+.markdown-preview pre code {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: 0.85rem;
+}
+
+.markdown-preview blockquote {
+  margin-left: 0;
+  padding: 8px 14px;
+  border-left: 3px solid var(--accent-primary);
+  background: var(--accent-primary-soft);
+  border-radius: 0 var(--radius-xs) var(--radius-xs) 0;
+  color: var(--text-secondary);
+}
+
+.markdown-preview blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.markdown-preview table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.markdown-preview th,
+.markdown-preview td {
+  padding: 8px 12px;
+  border: 1px solid var(--border-subtle);
+  text-align: left;
+}
+
+.markdown-preview th {
+  background: var(--bg-surface-elevated);
+  font-weight: 600;
+}
+
+.markdown-preview hr {
+  border: 0;
+  border-top: 1px solid var(--border-subtle);
+  margin: 1.5em 0;
+}
+
 /* Responsive breakpoints */
 @media (max-width: 960px) {
   .split-grid {

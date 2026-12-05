@@ -8,6 +8,7 @@ import { useTheme } from './hooks/useTheme';
 import { DashboardView } from './tools/dashboard/DashboardView';
 import { Base64Tool } from './tools/base64/Base64Tool';
 import { JsonTool } from './tools/json/JsonTool';
+import { MarkdownTool } from './tools/markdown/MarkdownTool';
 import { UuidTool } from './tools/uuid/UuidTool';
 import { getToolById, TOOL_REGISTRY } from './tools/registry';
 import type { ToolId } from './types/tools';
@@ -61,7 +62,7 @@ export function App() {
       case 'base64':
         return <Base64Tool />;
       case 'markdown':
-        return <MilestonePlaceholder tool={activeTool} milestoneLabel="Issue #4" />;
+        return <MarkdownTool />;
       case 'diff':
         return <MilestonePlaceholder tool={activeTool} milestoneLabel="Issue #5" />;
       default:
