@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   clampUuidCount,
   formatUuid,
@@ -10,7 +10,25 @@ const UUID_V4_REGEX =
   /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 
 describe('uuid utilities', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
   it('generates valid RFC 4122 v4 UUIDs', () => {
+    const id = generateRawUuidV4();
+    expect(id).toMatch(UUID_V4_REGEX);
+  });
+
+  it('falls back to crypto.getRandomValues when randomUUID is absent', () => {
+    vi.stubGlobal('crypto', {
+      getRandomValues: (arr: Uint8Array) => {
+        for (let i = 0; i < arr.length; i += 1) {
+          arr[i] = (i * 17 + 5) & 0xff;
+        }
+        return arr;
+      },
+    });
+
     const id = generateRawUuidV4();
     expect(id).toMatch(UUID_V4_REGEX);
   });
