@@ -6,7 +6,9 @@ import { TopBar } from './components/layout/TopBar';
 import { MilestonePlaceholder } from './components/ui/MilestonePlaceholder';
 import { useTheme } from './hooks/useTheme';
 import { DashboardView } from './tools/dashboard/DashboardView';
+import { Base64Tool } from './tools/base64/Base64Tool';
 import { JsonTool } from './tools/json/JsonTool';
+import { UuidTool } from './tools/uuid/UuidTool';
 import { getToolById, TOOL_REGISTRY } from './tools/registry';
 import type { ToolId } from './types/tools';
 
@@ -55,8 +57,9 @@ export function App() {
       case 'json':
         return <JsonTool />;
       case 'uuid':
+        return <UuidTool />;
       case 'base64':
-        return <MilestonePlaceholder tool={activeTool} milestoneLabel="Issue #3" />;
+        return <Base64Tool />;
       case 'markdown':
         return <MilestonePlaceholder tool={activeTool} milestoneLabel="Issue #4" />;
       case 'diff':
