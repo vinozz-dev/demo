@@ -6,6 +6,7 @@ import { TopBar } from './components/layout/TopBar';
 import { MilestonePlaceholder } from './components/ui/MilestonePlaceholder';
 import { useTheme } from './hooks/useTheme';
 import { DashboardView } from './tools/dashboard/DashboardView';
+import { JsonTool } from './tools/json/JsonTool';
 import { getToolById, TOOL_REGISTRY } from './tools/registry';
 import type { ToolId } from './types/tools';
 
@@ -52,7 +53,7 @@ export function App() {
       case 'dashboard':
         return <DashboardView onSelectTool={selectTool} recentTools={recentTools} />;
       case 'json':
-        return <MilestonePlaceholder tool={activeTool} milestoneLabel="Issue #2" />;
+        return <JsonTool />;
       case 'uuid':
       case 'base64':
         return <MilestonePlaceholder tool={activeTool} milestoneLabel="Issue #3" />;
