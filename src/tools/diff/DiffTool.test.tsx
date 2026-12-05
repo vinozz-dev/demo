@@ -30,6 +30,14 @@ describe('DiffTool', () => {
     await user.click(screen.getByLabelText('Ignore case'));
     expect(screen.getByText('Identical — no differences')).toBeInTheDocument();
 
+    await user.click(screen.getByLabelText('Changes only'));
+    expect(
+      screen.getByText(/Both inputs match under your current comparison options/i),
+    ).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: /Swap/i }));
+    expect(orig).toHaveValue('devflow');
+
     await user.click(screen.getByRole('button', { name: /Clear All/i }));
     expect(screen.getByText('Nothing to compare yet')).toBeInTheDocument();
   });
